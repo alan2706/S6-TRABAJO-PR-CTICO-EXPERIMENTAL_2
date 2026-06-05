@@ -16,7 +16,14 @@ PATH_URL_LOGIN = "public/login"
 @app.route('/', methods=['GET'])
 def inicio():
     if 'conectado' in session:
-        return render_template('public/base_cpanel.html', dataLogin=dataLoginSesion())
+        from controllers.funciones_home import sql_lista_empleadosBD, lista_usuariosBD
+        empleados = sql_lista_empleadosBD() or []
+        usuarios = lista_usuariosBD() or []
+        return render_template('public/home.html', 
+                             dataLogin=dataLoginSesion(),
+                             total_empleados=len(empleados),
+                             nuevos_empleados=1,
+                             total_usuarios=len(usuarios))
     else:
         return render_template(f'{PATH_URL_LOGIN}/base_login.html')
 

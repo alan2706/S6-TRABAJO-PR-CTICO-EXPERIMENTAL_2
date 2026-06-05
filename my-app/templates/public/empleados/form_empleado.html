@@ -1,153 +1,101 @@
 {% extends 'public/base_cpanel.html' %}
-<!--Cambiando el title-->
-{% block title %}Crud con Python 🐍 | Registrar Empleado{% endblock %}
-<!---->
+{% block title %}Registrar Empleado{% endblock %}
 {% block customCSS %}
-<link
-  rel="stylesheet"
-  href="{{ url_for('static', filename ='assets/css/file.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename ='assets/css/file.css') }}" />
 {% endblock %}
 
-<!--Inicio del block-->
 {% block body %}
-<div class="card" style="border-radius: 0px !important">
-  <div class="row justify-content-center mb-2">
-    <div class="col-md-12">
-      <h3 class="text-center mt-5 mb-3">REGISTRAR NUEVO EMPLEADO</h3>
-      <hr />
-    </div>
+<div class="card">
+  <div class="card-header">
+    <h4 class="mb-1">Registrar Nuevo Empleado</h4>
+    <p class="text-muted mb-0">Completa la información para agregar un nuevo empleado al sistema.</p>
   </div>
+  <div class="card-body">
+    <form method="POST" action="/form-registrar-empleado" autocomplete="off" enctype="multipart/form-data">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Nombre del empleado</label>
+          <input type="text" name="nombre_empleado" class="form-control" placeholder="Ingrese el nombre" required />
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Apellido del empleado</label>
+          <input type="text" name="apellido_empleado" class="form-control" placeholder="Ingrese el apellido" required />
+        </div>
+      </div>
 
-  <div class="row justify-content-center mb-2">
-    <div class="col-md-10">
-      <form
-        class="form-horizontal mx-auto"
-        method="POST"
-        action="/form-registrar-empleado"
-        autocomplete="off"
-        enctype="multipart/form-data">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-6">
-              <label for="nombre_empleado" class="form-label">
-                Nombre del empleado
-              </label>
-              <input
-                type="text"
-                name="nombre_empleado"
-                class="form-control"
-                required />
-            </div>
-            <div class="col-md-6">
-              <label for="apellido_empleado" class="form-label">
-                Apellido del empleado
-              </label>
-              <input
-                class="form-control"
-                type="text"
-                name="apellido_empleado"
-                required />
-            </div>
-          </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Sexo del empleado</label>
+          <select class="form-select" name="sexo_empleado">
+            <option selected>Seleccione</option>
+            <option value="1">Masculino</option>
+            <option value="2">Femenino</option>
+          </select>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Teléfono del empleado</label>
+          <input type="text" name="telefono_empleado" class="form-control" placeholder="Ingrese el teléfono" required />
+        </div>
+      </div>
 
-          <div class="row mt-2">
-            <div class="col-md-6">
-              <label for="sexo_empleado" class="form-label">
-                Sexo del empleado
-              </label>
-              <select
-                class="form-select"
-                name="sexo_empleado"
-                aria-label="Default select example">
-                <option selected>Seleccione</option>
-                <option value="1">Masculino</option>
-                <option value="2">Femenino</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label for="telefono_empleado" class="form-label">
-                Telefono del empleado
-              </label>
-              <input
-                class="form-control"
-                type="text"
-                name="telefono_empleado"
-                required />
-            </div>
-          </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Email del empleado</label>
+          <input type="email" name="email_empleado" class="form-control" placeholder="ejemplo@correo.com" required />
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Profesión del empleado</label>
+          <input type="text" name="profesion_empleado" class="form-control" placeholder="Ingrese la profesión" required />
+        </div>
+      </div>
 
-          <div class="row mt-2">
-            <div class="col-md-6">
-              <label for="email_empleado" class="form-label">
-                Email del empleado
-              </label>
-              <input
-                class="form-control"
-                type="email"
-                name="email_empleado"
-                required />
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Salario del empleado</label>
+          <input type="text" name="salario_empleado" id="salario_empleado" class="form-control" placeholder="Ingrese el salario" required />
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Cargar imagen del empleado</label>
+          <div class="upload-box border rounded p-4 text-center"
+               style="cursor:pointer; border-style: dashed !important;"
+               onclick="document.getElementById('imageUpload').click()">
+            <input type="file" name="foto_empleado" id="imageUpload"
+                   accept=".png, .jpg, .jpeg" style="display:none"
+                   onchange="previewImage(this)" />
+            <div id="uploadPreview">
+              <i class="bi bi-file-earmark fs-1 text-secondary"></i>
+              <p class="mb-0 mt-2 fw-bold">Seleccionar imagen</p>
+              <small class="text-muted">PNG, JPG hasta 5MB</small>
             </div>
-            <div class="col-md-6">
-              <label for="profesion_empleado" class="form-label">
-                Profesión del empleado
-              </label>
-              <input
-                class="form-control"
-                type="text"
-                name="profesion_empleado"
-                required />
-            </div>
-          </div>
-
-          <div class="row mt-2">
-            <div class="col-md-6">
-              <label for="salario_empleado" class="form-label">
-                Salario del empleado
-              </label>
-              <input
-                class="form-control"
-                type="text"
-                name="salario_empleado"
-                id="salario_empleado"
-                required />
-            </div>
-            <div class="col-md-6">
-              <label for="" class="form-label">
-                CARGAR IMAGEN DEL EMPLEADO
-              </label>
-              <div class="avatar-upload">
-                <div class="avatar-edit">
-                  <input
-                    type="file"
-                    name="foto_empleado"
-                    id="imageUpload"
-                    accept=".png, .jpg, .jpeg" />
-                  <label for="imageUpload"><i class="bi bi-pen"></i></label>
-                </div>
-                <div class="avatar-preview">
-                  <div class="avatar-preview">
-                    {% set url_avatar= url_for('static', filename
-                    ='assets/img/avatar.png') %}
-                    <div
-                      id="imagePreview"
-                      style="background-image: url('{{ url_avatar }}')"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mb-3 mt-4 text-center">
-            <button type="submit" class="btn rounded-pill btn-primary">
-              Guardar registro ahora
-              <i class="bi bi-arrow-clockwise"></i>
-            </button>
+            <img id="imgPreviewShow" src="" alt=""
+                 style="display:none; max-height:120px; border-radius:8px;" />
           </div>
         </div>
-      </form>
-    </div>
+      </div>
+
+      <div class="text-center mt-3">
+        <button type="submit" class="btn btn-primary rounded-pill px-4">
+          <i class="bi bi-save"></i> Guardar registro ahora
+        </button>
+      </div>
+    </form>
   </div>
 </div>
-{% endblock %} {% block customJS %}
+{% endblock %}
+
+{% block customJS %}
 <script src="{{ url_for('static', filename ='assets/customJS/file.js') }}"></script>
+<script>
+function previewImage(input) {
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('uploadPreview').style.display = 'none';
+      document.getElementById('imgPreviewShow').src = e.target.result;
+      document.getElementById('imgPreviewShow').style.display = 'block';
+    }
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
 {% endblock %}
